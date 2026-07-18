@@ -18,6 +18,18 @@
 
 ---
 
+## 📸 效果预览
+
+**主界面（极光毛玻璃主题 + 简体中文汉化）**
+
+![主界面效果](assets/screenshots/main-interface.jpg)
+
+**设置 → 外观（透明度 / 模糊度滑块 + 壁纸选择）**
+
+![设置面板效果](assets/screenshots/settings-panel.png)
+
+---
+
 ## 📋 系统要求
 
 - **操作系统**：Windows 10 / 11
@@ -29,7 +41,7 @@
 
 ## 🚀 安装方法
 
-1. 前往 [Releases](https://github.com/你的用户名/antigravity-customizer/releases) 下载最新版本的 zip 包并解压
+1. 前往 [Releases](https://github.com/uernamezzj/antigravity-skin/releases) 下载最新版本的 zip 包并解压
 2. **关闭 Antigravity 客户端**
 3. 双击运行 `install.bat`
 4. 等待安装完成，客户端将自动重启
@@ -89,7 +101,7 @@
 ## 🗂️ 仓库目录结构
 
 ```text
-antigravity-customizer/
+antigravity-skin/
 ├── config/
 │   ├── custom.css        # 毛玻璃主题样式（含壁纸、透明度变量、UI 净化）
 │   └── custom.js         # 汉化引擎 + 外观设置面板注入 + 滑块事件绑定
