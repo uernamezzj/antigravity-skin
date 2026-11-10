@@ -182,3 +182,33 @@ div[aria-label="User message"] {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* v2.29 fix: new opaque .agy-sheet layer hides wallpaper */
+/* ==========================================================================
+   Antigravity 2.29+ / 2.30+ Agy-Shell & Browser-Hole 架构透明穿透修复
+   ========================================================================== */
+
+/* 1. 根布局容器与毛玻璃背景：由 --glass-opacity 控制半透明与磨砂效果 */
+.agy-shell {
+  background-color: rgba(13, 11, 24, var(--glass-opacity)) !important;
+  backdrop-filter: blur(var(--glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) !important;
+}
+
+/* 2. 彻底穿透内层骨架、工作区底板、主内容卡片及多层不透明背景 */
+.agy-inset-shell,
+.browser-hole-opaque,
+.browser-hole-opaque:not([data-has-browser-hole="true"]),
+.agy-sheet,
+[data-main-content-body],
+[data-side-panel-body],
+[data-side-panel-strip],
+[data-main-content-header] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 3. 清除内层画布变量的纯黑混合色 */
+.agy-inset-shell {
+  --shell-canvas: transparent !important;
+}

@@ -1,35 +1,49 @@
 @echo off
-title Antigravity Customizer Uninstaller
+chcp 936 >nul
+title Antigravity 定制与汉化包一键还原卸载程序
+cd /d "%~dp0"
+
 echo ====================================================
-echo   Antigravity Customizer - One-click Uninstaller
+echo   Antigravity 定制与汉化包 一键还原原厂程序
 echo ====================================================
+echo.
 
 set "TARGET_DIR=%LOCALAPPDATA%\Programs\antigravity\resources"
 set "CONFIG_DIR=%USERPROFILE%\.gemini\config"
 
-echo Terminating running Antigravity instances...
+echo 正在检测并关闭正在运行的 Antigravity 进程...
 taskkill /f /im Antigravity.exe >nul 2>&1
+taskkill /f /im antigravity.exe >nul 2>&1
 timeout /t 2 /nobreak >nul
 
-:: Restore original app.asar
+:: 1. 还原原生核心 app.asar
 if exist "%TARGET_DIR%\app.asar.bak" (
-    echo Restoring original app.asar from backup...
-    copy /y "%TARGET_DIR%\app.asar.bak" "%TARGET_DIR%\app.asar"
-    del "%TARGET_DIR%\app.asar.bak"
+    echo 正在从原厂备份还原 app.asar...
+    copy /y "%TARGET_DIR%\app.asar.bak" "%TARGET_DIR%\app.asar" >nul
+    del "%TARGET_DIR%\app.asar.bak" >nul 2>&1
+    echo 原厂核心文件还原成功！
 ) else (
-    echo [WARNING] Backup app.asar.bak not found, skipped.
+    echo [提示] 未发现 app.asar.bak 备份文件，可能已是原厂状态。
 )
 
-:: Clean configs
-echo Cleaning up custom files...
-if exist "%CONFIG_DIR%\custom.css" del "%CONFIG_DIR%\custom.css"
-if exist "%CONFIG_DIR%\custom.js" del "%CONFIG_DIR%\custom.js"
-if exist "%TARGET_DIR%\apply_skin_patch.bat" del "%TARGET_DIR%\apply_skin_patch.bat"
+:: 2. 还原 unpacked 模块
+if exist "%TARGET_DIR%\app.asar.bak.unpacked" (
+    echo 正在从原厂备份还原 app.asar.unpacked...
+    if exist "%TARGET_DIR%\app.asar.unpacked" rd /s /q "%TARGET_DIR%\app.asar.unpacked" >nul 2>&1
+    move "%TARGET_DIR%\app.asar.bak.unpacked" "%TARGET_DIR%\app.asar.unpacked" >nul 2>&1
+)
 
-echo Relaunching Antigravity...
+:: 3. 清理定制配置文件
+echo 正在清理外部注入配置...
+if exist "%CONFIG_DIR%\custom.css" del "%CONFIG_DIR%\custom.css" >nul 2>&1
+if exist "%CONFIG_DIR%\custom.js"  del "%CONFIG_DIR%\custom.js"  >nul 2>&1
+if exist "%TARGET_DIR%\apply_skin_patch.bat" del "%TARGET_DIR%\apply_skin_patch.bat" >nul 2>&1
+
+echo.
+echo ====================================================
+echo   卸载还原已完成！Antigravity 客户端已恢复至官方原厂纯净状态。
+echo ====================================================
+echo.
+echo 正在为您重新启动 Antigravity 客户端...
 start "" "%LOCALAPPDATA%\Programs\antigravity\Antigravity.exe"
-
-echo ====================================================
-echo   Uninstallation completed. Client reset to factory.
-echo ====================================================
-pause
+timeout /t 3 /nobreak >nul

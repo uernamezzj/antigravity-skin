@@ -1,0 +1,16 @@
+# 临时与备份文件
+*.bak*
+*.txt
+*.log
+
+# 逆向与临时提取参考文件（非核心）
+/ipcHandlers.js
+/preload.js
+/updater.js
+/package.json
+/media/
+
+# Node 与打包临时目录
+patch_temp/
+app_extracted/
+node_modules/
