@@ -12,9 +12,9 @@ set "TARGET_DIR=%LOCALAPPDATA%\Programs\antigravity\resources"
 set "CONFIG_DIR=%USERPROFILE%\.gemini\config"
 
 echo 正在检测并关闭正在运行的 Antigravity 进程...
-taskkill /f /im Antigravity.exe >nul 2>&1
-taskkill /f /im antigravity.exe >nul 2>&1
-timeout /t 2 /nobreak >nul
+taskkill /f /t /im Antigravity.exe >nul 2>&1
+taskkill /f /t /im antigravity.exe >nul 2>&1
+ping 127.0.0.1 -n 4 >nul
 
 :: 1. 还原原生核心 app.asar
 if exist "%TARGET_DIR%\app.asar.bak" (
@@ -46,4 +46,4 @@ echo ====================================================
 echo.
 echo 正在为您重新启动 Antigravity 客户端...
 start "" "%LOCALAPPDATA%\Programs\antigravity\Antigravity.exe"
-timeout /t 3 /nobreak >nul
+ping 127.0.0.1 -n 4 >nul
