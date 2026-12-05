@@ -66,6 +66,7 @@ antigravity-skin/
 │   ├── custom.css        # 毛玻璃主题样式（含壁纸、透明度变量、UI 穿透净化）
 │   └── custom.js         # 汉化引擎 (582+ 词条) + 外观设置面板注入 + 滑块事件绑定
 ├── install.bat           # 一键无损补丁安装脚本（ANSI/GBK + CRLF，带自净化与广播修复）
+├── patch.js              # 注入皮肤与汉化所需的 IPC，并迁移旧的外观配置
 ├── uninstall.bat         # 一键无痕还原原厂脚本
 ├── .gitignore            # Git 忽略配置
 └── README.md             # 项目完整说明文档
